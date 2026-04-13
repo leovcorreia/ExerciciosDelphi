@@ -1,0 +1,73 @@
+unit Unit2;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, System.DateUtils;
+
+type
+  TForm2 = class(TForm)
+    Edit1: TEdit;
+    Button1: TButton;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Label4: TLabel;
+    Label5: TLabel;
+    Label6: TLabel;
+    Label7: TLabel;
+    procedure Button1Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  Form2: TForm2;
+
+implementation
+
+{$R *.dfm}
+
+procedure TForm2.Button1Click(Sender: TObject);
+var
+  DataInicial, Hoje: TDateTime;
+  A1, M1, D1: Word;
+  A2, M2, D2: Word;
+  Anos, Meses, Dias: Integer;
+begin
+  try
+    DataInicial := StrToDate(Edit1.Text);
+    Hoje := Date;
+
+    DecodeDate(DataInicial, A1, M1, D1);
+    DecodeDate(Hoje, A2, M2, D2);
+
+    Anos := A2 - A1;
+    Meses := M2 - M1;
+    Dias := D2 - D1;
+
+    if Dias < 0 then
+    begin
+      Dec(Meses);
+      Dias := Dias + DaysInMonth(EncodeDate(A2, M2 - 1, 1));
+    end;
+
+    if Meses < 0 then
+    begin
+      Dec(Anos);
+      Meses := Meses + 12;
+    end;
+
+    Label1.Caption := 'Anos: ' + IntToStr(Anos);
+    Label2.Caption := 'Meses: ' + IntToStr(Meses);
+    Label3.Caption := 'Dias: ' + IntToStr(Dias);
+
+  except
+    ShowMessage('Digite uma data válida!');
+  end;
+end;
+
+end.

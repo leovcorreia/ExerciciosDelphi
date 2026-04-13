@@ -1,0 +1,49 @@
+object DataModule1: TDataModule1
+  Height = 548
+  Width = 767
+  object FDConnection1: TFDConnection
+    Params.Strings = (
+      'Database=mobiage'
+      'User_Name=mobiage'
+      
+        'Password=77726F981F568BA3348E3BD5F65D6D9F8E618C7C21FBEE2AAEE8656' +
+        'A4E68E437'
+      'Server=172.16.100.238'
+      'Port=7777'
+      'DriverID=PG')
+    Left = 144
+    Top = 136
+  end
+  object FDGUIxWaitCursor1: TFDGUIxWaitCursor
+    Provider = 'Forms'
+    Left = 136
+    Top = 272
+  end
+  object FDPhysPgDriverLink1: TFDPhysPgDriverLink
+    VendorLib = 'C:\ProjetosSG22\Delphi-Projetos\ProjetoCRUD\DLLs\libpq.dll'
+    Left = 152
+    Top = 368
+  end
+  object FDQueryAllClients: TFDQuery
+    Connection = FDConnection1
+    SQL.Strings = (
+      '')
+    Left = 344
+    Top = 144
+  end
+  object FDQueryExec: TFDQuery
+    Connection = FDConnection1
+    Left = 344
+    Top = 256
+  end
+  object DataSource2: TDataSource
+    DataSet = FDQueryExec
+    Left = 472
+    Top = 264
+  end
+  object DataSource1: TDataSource
+    DataSet = FDQueryAllClients
+    Left = 472
+    Top = 144
+  end
+end

@@ -1,0 +1,57 @@
+unit uHome;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Vcl.StdCtrls,
+  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Error, FireDAC.UI.Intf,
+  FireDAC.Phys.Intf, FireDAC.Stan.Def, FireDAC.Stan.Pool, FireDAC.Stan.Async,
+  FireDAC.Phys, FireDAC.Phys.PG, FireDAC.Phys.PGDef, FireDAC.VCLUI.Wait,
+  FireDAC.Comp.UI, Data.DB, FireDAC.Comp.Client, Listagem, FireDAC.Stan.Param,
+  FireDAC.DatS, FireDAC.DApt.Intf, FireDAC.DApt, FireDAC.Comp.DataSet;
+
+type
+  TForm4 = class(TForm)
+    Button1: TButton;
+    Panel1: TPanel;
+    Shape1: TShape;
+    Label1: TLabel;
+    Button2: TButton;
+    procedure BtnCadastrosClick(Sender: TObject);
+    procedure OpenListPage(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  Form4: TForm4;
+
+implementation
+
+{$R *.dfm}
+
+procedure TForm4.BtnCadastrosClick(Sender: TObject);
+begin
+  Panel1.Visible := not Panel1.Visible;
+  Shape1.Visible := not Shape1.Visible;
+end;
+
+procedure TForm4.Button2Click(Sender: TObject);
+begin
+  Application.Terminate;
+end;
+
+procedure TForm4.OpenListPage(Sender: TObject);
+var
+  NovoForm : TForm1;
+begin
+  NovoForm := TForm1.Create(nil);
+  NovoForm.Show;
+  Self.Hide;
+end;
+
+end.

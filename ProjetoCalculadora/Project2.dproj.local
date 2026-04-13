@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2026/04/08 14:40:24.000.359,=C:\Users\user\Documents\Embarcadero\Studio\Projects\Unit2.pas</Transaction>
+    <Transaction>2026/04/08 15:22:40.000.969,C:\Users\user\Documents\Embarcadero\Studio\Projects\Unit2.dfm=C:\ProjetosSG22\calculadora\Unit2.dfm</Transaction>
+    <Transaction>2026/04/08 15:22:40.000.969,C:\Users\user\Documents\Embarcadero\Studio\Projects\Unit2.pas=C:\ProjetosSG22\calculadora\Unit2.pas</Transaction>
+    <Transaction>2026/04/08 15:53:07.000.900,C:\Users\user\Documents\Embarcadero\Studio\Projects\Project2.dproj=C:\ProjetosSG22\calculadora\Project2.dproj</Transaction>
+  </Transactions>
+</BorlandProject>

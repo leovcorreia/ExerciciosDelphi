@@ -1,0 +1,18 @@
+program Project4;
+
+uses
+  Vcl.Forms,
+  Home in 'Home.pas' {Form4},
+  Listagem in 'Listagem.pas' {Form1},
+  Formulario in 'Formulario.pas' {Cadastro};
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.MainFormOnTaskbar := True;
+  Application.CreateForm(TForm4, Form4);
+  Application.CreateForm(TForm1, Form1);
+  Application.CreateForm(TCadastro, Cadastro);
+  Application.Run;
+end.

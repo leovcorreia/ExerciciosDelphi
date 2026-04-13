@@ -1,0 +1,92 @@
+unit Unit4;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.ExtCtrls;
+
+type
+  TForm4 = class(TForm)
+    Shape1: TShape;
+    vermelho: TShape;
+    amarelo: TShape;
+    verde: TShape;
+    Button1: TButton;
+    Timer1: TTimer;
+    Button2: TButton;
+    procedure IniciarTimer(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure TimerSemaforo(Sender: TObject);
+    procedure StopTimer(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  Form4: TForm4;
+  estaLigado: boolean;
+  corAtiva: integer;
+
+implementation
+
+{$R *.dfm}
+
+procedure TForm4.FormCreate(Sender: TObject);
+begin
+    estaLigado := false;
+    corAtiva := 1;
+end;
+
+procedure TForm4.iniciarTimer(Sender: TObject);
+begin
+      vermelho.Brush.Color := clblack;
+      verde.Brush.Color := clblack;
+      amarelo.Brush.Color := clblack;
+
+      estaLigado:= not estaLigado;
+      Timer1.Enabled := estaLIgado;
+      Timer1.Interval := 100;
+end;
+
+procedure TForm4.TimerSemaforo(Sender: TObject);
+begin
+      vermelho.Brush.Color := clblack;
+      verde.Brush.Color := clblack;
+      amarelo.Brush.Color := clblack;
+
+     if corAtiva = 4 then
+      begin
+        corAtiva := 1;
+      end ;
+
+      case corAtiva of
+      1: begin
+          vermelho.Brush.Color := clred; Timer1.Interval := 3000;
+         end;
+      2: begin
+          verde.Brush.Color := clGreen;  Timer1.Interval := 3000;
+         end;
+      3: begin
+          amarelo.Brush.Color := clYellow;  Timer1.Interval := 1000;
+         end;
+      end;
+
+      corAtiva := corAtiva + 1;
+end;
+
+procedure TForm4.StopTimer(Sender: TObject);
+begin
+    vermelho.Brush.Color := clblack;
+    verde.Brush.Color := clblack;
+    amarelo.Brush.Color := clblack;
+
+    estaLigado := false;
+    corAtiva := 1;
+    Timer1.Interval := 0;
+
+end;
+
+end.

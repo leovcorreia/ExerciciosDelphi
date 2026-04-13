@@ -1,0 +1,65 @@
+object Form4: TForm4
+  Left = 0
+  Top = 0
+  Caption = 'Form4'
+  ClientHeight = 441
+  ClientWidth = 624
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  TextHeight = 15
+  object Shape1: TShape
+    Left = 113
+    Top = 176
+    Width = 15
+    Height = 57
+    Brush.Color = clDefault
+    Visible = False
+  end
+  object Button1: TButton
+    Left = 96
+    Top = 128
+    Width = 201
+    Height = 49
+    Caption = 'Cadastros'
+    TabOrder = 0
+    OnClick = BtnCadastrosClick
+  end
+  object Panel1: TPanel
+    Left = 128
+    Top = 224
+    Width = 129
+    Height = 41
+    Caption = 'Clientes'
+    Color = clBisque
+    ParentBackground = False
+    TabOrder = 1
+    Visible = False
+  end
+  object FDConnection1: TFDConnection
+    Params.Strings = (
+      'Database=mobiage'
+      'User_Name=mobiage'
+      
+        'Password=77726F981F568BA3348E3BD5F65D6D9F8E618C7C21FBEE2AAEE8656' +
+        'A4E68E437'
+      'Server=172.16.100.238'
+      'Port=7777'
+      'DriverID=PG')
+    Left = 488
+    Top = 272
+  end
+  object FDPhysPgDriverLink1: TFDPhysPgDriverLink
+    VendorLib = 'C:\ProjetosSG22\Delphi-Projetos\ProjetoCRUD\DLLs\libpq.dll'
+    Left = 416
+    Top = 360
+  end
+  object FDGUIxWaitCursor1: TFDGUIxWaitCursor
+    Provider = 'Forms'
+    Left = 536
+    Top = 368
+  end
+end

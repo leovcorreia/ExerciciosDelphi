@@ -1,0 +1,123 @@
+unit Formulario;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.ExtCtrls, Vcl.ComCtrls,
+  Data.DB, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
+  Vcl.Mask;
+
+type
+  TCadastro = class(TForm)
+    Shape1: TShape;
+    Shape2: TShape;
+    Label1: TLabel;
+    Label3: TLabel;
+    Label4: TLabel;
+    Label5: TLabel;
+    Button1: TButton;
+    Label6: TLabel;
+    EditName: TEdit;
+    DateTimePicker1: TDateTimePicker;
+    DataSource1: TDataSource;
+    MaskEdit1: TMaskEdit;
+    procedure Back(Sender: TObject);
+    procedure SaveClient(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure CarregarCliente();
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+    CodigoCliente: Integer;
+  end;
+
+var
+  Cadastro: TCadastro;
+
+implementation
+
+{$R *.dfm}
+
+uses
+  Listagem, Home;
+
+procedure TCadastro.Back(Sender: TObject);
+begin
+  Form1.Show;
+  Self.Release;
+end;
+
+procedure TCadastro.SaveClient(Sender: TObject);
+begin
+  try
+    if Trim(EditName.Text) = '' then
+    begin
+      ShowMessage('Nome é obrigatório!');
+      Exit;
+    end;
+
+    if CodigoCliente = 0 then
+    begin
+      Form4.FDQuery2.SQL.Text :=
+        'INSERT INTO cliente (nome, cpf, data_nascimento) ' +
+        'VALUES (:nome, :cpf, :data)';
+    end
+    else
+    begin
+      Form4.FDQuery2.SQL.Text :=
+        'UPDATE cliente SET nome = :nome, cpf = :cpf, data_nascimento = :data ' +
+        'WHERE codigo = :codigo';
+
+      Form4.FDQuery2.ParamByName('codigo').AsInteger := CodigoCliente;
+    end;
+
+    Form4.FDQuery2.ParamByName('nome').AsString := EditName.Text;
+    Form4.FDQuery2.ParamByName('cpf').AsString := MaskEdit1.Text;
+    Form4.FDQuery2.ParamByName('data').AsDate := DateTimePicker1.Date;
+
+    Form4.FDQuery2.ExecSQL;
+
+    ShowMessage('Cliente salvo com sucesso!');
+
+    Form1.Show;
+    Self.Release;
+
+  except
+    on E: Exception do
+      ShowMessage('Erro ao salvar cliente: ' + E.Message);
+  end;
+end;
+
+procedure TCadastro.CarregarCliente;
+begin
+  try
+    Form4.FDQuery2.SQL.Text :=
+      'SELECT nome, cpf, data_nascimento FROM cliente WHERE codigo = :codigo';
+
+    Form4.FDQuery2.ParamByName('codigo').AsInteger := CodigoCliente;
+
+    Form4.FDQuery2.Open;
+
+    if not Form4.FDQuery2.IsEmpty then
+    begin
+      EditName.Text := Form4.FDQuery2.FieldByName('nome').AsString;
+      MaskEdit1.Text := Form4.FDQuery2.FieldByName('cpf').AsString;
+      DateTimePicker1.Date := Form4.FDQuery2.FieldByName('data_nascimento').AsDateTime;
+    end;
+
+  except
+    ShowMessage('Erro ao carregar cliente!');
+  end;
+end;
+
+procedure TCadastro.FormShow(Sender: TObject);
+begin
+  if CodigoCliente > 0 then
+    CarregarCliente;
+end;
+
+end.

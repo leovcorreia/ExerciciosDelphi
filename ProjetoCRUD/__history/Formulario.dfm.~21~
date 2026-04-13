@@ -1,0 +1,161 @@
+object Cadastro: TCadastro
+  Left = 0
+  Top = 0
+  Caption = 'Cadastro'
+  ClientHeight = 476
+  ClientWidth = 969
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  OnShow = FormShow
+  TextHeight = 15
+  object Shape1: TShape
+    Left = 184
+    Top = 16
+    Width = 609
+    Height = 436
+  end
+  object Shape2: TShape
+    Left = 184
+    Top = 72
+    Width = 609
+    Height = 9
+    Brush.Color = clSkyBlue
+  end
+  object Label1: TLabel
+    Left = 304
+    Top = 26
+    Width = 354
+    Height = 40
+    Caption = 'FORMUL'#193'RIO DE CLIENTE'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -29
+    Font.Name = 'Segoe UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object Label3: TLabel
+    Left = 216
+    Top = 119
+    Width = 55
+    Height = 25
+    Caption = 'Nome:'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -19
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label4: TLabel
+    Left = 216
+    Top = 205
+    Width = 36
+    Height = 25
+    Caption = 'CPF:'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -19
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label5: TLabel
+    Left = 200
+    Top = 288
+    Width = 174
+    Height = 25
+    Caption = 'Data de Nascimento:'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -19
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label6: TLabel
+    Left = 536
+    Top = 377
+    Width = 89
+    Height = 32
+    Cursor = crHandPoint
+    Alignment = taCenter
+    Caption = 'SALVAR'
+    Color = clLime
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -24
+    Font.Name = 'Segoe UI'
+    Font.Style = [fsBold]
+    ParentColor = False
+    ParentFont = False
+    Transparent = False
+    OnClick = SaveClient
+  end
+  object Button1: TButton
+    Left = 304
+    Top = 380
+    Width = 129
+    Height = 33
+    Cursor = crHandPoint
+    Caption = 'Voltar'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -19
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 0
+    OnClick = Back
+  end
+  object EditName: TEdit
+    Left = 288
+    Top = 120
+    Width = 489
+    Height = 29
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 1
+  end
+  object EditCpf: TEdit
+    Left = 288
+    Top = 205
+    Width = 489
+    Height = 29
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 2
+  end
+  object DateTimePicker1: TDateTimePicker
+    Left = 392
+    Top = 288
+    Width = 385
+    Height = 29
+    Date = 46121.000000000000000000
+    Time = 0.733840208333276700
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 3
+  end
+  object DataSource1: TDataSource
+    DataSet = Form4.FDQuery2
+    Left = 80
+    Top = 104
+  end
+end
